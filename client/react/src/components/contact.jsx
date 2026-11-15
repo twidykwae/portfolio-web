@@ -37,7 +37,7 @@ export default function Contact() {
       <div className="w-full max-w-xl text-center">
         <h2 className="text-2xl sm:text-3xl font-bold text-paper">Contact</h2>
         <p className="mt-4 text-base sm:text-lg font-light text-paper-dim leading-relaxed text-pretty">
-          The fastest way to reach me is email. I'm always glad to talk about data science, machine learning, research, or Cadence.
+          The fastest way to reach me is email. I'm always glad to talk about data science, machine learning, and research.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">

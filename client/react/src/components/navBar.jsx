@@ -11,7 +11,6 @@ const sectionLinks = [
 ];
 
 const routeLinks = [
-    { to: "/cadence", label: "Cadence" },
     { to: "/photography", label: "Photography" },
 ];
 

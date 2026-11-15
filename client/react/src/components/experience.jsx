@@ -2,71 +2,61 @@ import React from "react";
 
 const experiences = [
     {
-        position: "Founder",
-        company: "Cadence",
-        location: "Remote",
-        duration: "June 2026 to Present",
+        position: "Technology Specialist Intern",
+        company: "Taylor University Center for Innovation & Entrepreneurship",
+        location: "Upland, Indiana",
+        duration: "August 2025 to Present",
         description: [
-            "Grew Cadence to 200+ users across top universities and $1,000 in revenue as a sophomore by building an academic planning platform on the Anthropic API that turns a student's syllabi into a personalized semester plan",
-            "Turned a stack of syllabi into a full semester plan in under a minute by shipping automatic deadline extraction, workload heatmaps, and weekly coaching, and owned product, engineering, and growth end to end"
+            "Built a live data dashboard on a Zite database, giving CIE leadership on-demand visibility into program metrics",
+            "Launched a student outreach website for the CIE's Founders Fellows Lunch series with auto-updating session listings",
+            "Used AI-assisted development and Zite to rapidly ship event registration forms, streamlining student sign-ups",
+            "Provide technical troubleshooting and support for CIE staff, devices, and event technology"
         ]
     },
     {
-        position: "Software Developer Intern",
+        position: "IT Student Supervisor",
+        company: "Taylor University Information Technology",
+        location: "Upland, Indiana",
+        duration: "August 2025 to Present",
+        description: [
+            "Supervise and coordinate the IT student staff, training new technicians and ensuring consistent, quality service",
+            "Manage the help desk ticket queue in TeamDynamix (TDX), triaging, routing, and tracking requests to timely resolution",
+            "Set up and configure faculty computers and troubleshoot hardware, software, network, and account issues across campus"
+        ]
+    },
+    {
+        position: "Software Engineering Intern",
         company: "Aprize PBC",
         location: "Upland, Indiana",
         duration: "June 2026 to August 2026",
         description: [
-            "Turned raw entity and transaction data into Donor Insight Reports sold to paying clients by building the analysis that surfaced fundraising prospects and giving patterns",
-            "Grew the platform's capacity past 10M rows for entity and transaction resolution by migrating the production database from Supabase to Delta Lake on OneLake and validating 30M+ rows in the move",
-            "Made public and private funding data queryable in one place by designing a medallion architecture in Microsoft Fabric and building ETL pipelines across IRS filings and private company sources",
-            "Improved data quality across the pipeline by building and debugging entity resolution logic that caught mismatched and duplicate records"
+            "Developed a high-performance data pipeline processing 30M+ financial records with concurrent processing and cloud infrastructure on Microsoft Fabric, achieving 5 to 15x speed improvements and handling 200MB+ datasets with automatic retry and recovery",
+            "Developed automated financial analysis tools with interactive visualizations (Sankey diagrams, scatter plots) and PDF reporting capabilities, enabling clients to identify trends and insights from large-scale organizational financial data"
         ]
     },
     {
-        position: "Technology Specialist",
-        company: "Taylor University Center for Innovation and Excellence",
+        position: "Undergraduate Researcher",
+        company: "Taylor University Computer Science and Engineering",
         location: "Upland, Indiana",
-        duration: "May 2026 to Present",
+        duration: "June 2026 to July 2026",
         description: [
-            "Keep contact data clean and event communication on time for the Center for Innovation and Excellence by running its HubSpot CRM across campus and entrepreneurship programs",
-            "Cut signup friction for CIE programs by building and maintaining the event registration forms students use to enroll",
-            "Helped launch new entrepreneurship events by working with the CIE team to shape and run them from idea to execution"
-        ]
-    },
-    {
-        position: "Field First Technician",
-        company: "Taylor University IT",
-        location: "Upland, Indiana",
-        duration: "March 2025 to June 2026",
-        description: [
-            "Resolved 95% of issues for 2000+ students, faculty, and staff by troubleshooting hardware, software, and network problems across campus",
-            "Cut workstation setup time by 40% by automating deployment and configuration with Bash scripts, and tracked every incident in TeamDynamix",
-            "Kept campus endpoints secure and online by diagnosing network problems, running system diagnostics, and maintaining security compliance"
-        ]
-    },
-    {
-        position: "Peer Tutor",
-        company: "Taylor University",
-        location: "Upland, Indiana",
-        duration: "February 2025 to Present",
-        description: [
-            "Helped students raise their grades in Statistics, Python, Music Theory, and Calculus by tutoring them individually and reworking the concepts they were stuck on"
-        ]
-    },
-    {
-        position: "STEM Tutor",
-        company: "NexGen Educational Hub",
-        location: "Accra, Ghana",
-        duration: "April 2024 to August 2024",
-        description: [
-            "Taught 100+ students ages 6 to 15 to build and program robots by running hands on lessons with Lego EV3 and Scratch",
-            "Built problem solving skills and confidence in STEM by designing weekly robotics challenges the students looked forward to"
+            "Developed a Python telemetry pipeline for a student CubeSat polling the NSL satellite API, decoding binary sensor packets and archiving to SQLite with public dashboard mirroring",
+            "Created a CesiumJS satellite tracker; co-authored a published paper and presented findings at a conference"
         ]
     }
 ];
 
 const research = [
+    {
+        pill: "October 2026",
+        title: "Spoken language identification for sharing the gospel",
+        meta: "Gloo Hackathon · Python / FastAPI · Meta MMS language ID",
+        prose:
+            "Built a speech recognition tool with my team that listens to a short recording of someone speaking, detects their language, and then provides the gospel in that language, so a person can hear it in the words they know best.",
+        links: [
+            { label: "Repository", href: "https://github.com/twidykwae/gloo-hackathon" }
+        ]
+    },
     {
         pill: "In progress · 2026",
         title: "Flight software for a student built CubeSat",
@@ -204,9 +194,9 @@ export default function Experience() {
                 </TimelineList>
 
                 <div id="research" className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-divider">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-paper">Research</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-paper">Research and Hackathons</h3>
                     <p className="mt-3 max-w-2xl text-sm sm:text-base text-paper-soft font-light leading-relaxed text-pretty">
-                        Deeper technical work outside the classroom, listed alongside my experience.
+                        Research and hackathon work outside the classroom, listed alongside my experience.
                     </p>
 
                     <TimelineList>
