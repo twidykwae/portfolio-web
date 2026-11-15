@@ -5,7 +5,7 @@ export default function About() {
     <section id="about" className="bg-ink text-paper flex justify-center items-center px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 min-h-[60vh]">
       <div className="max-w-3xl text-center space-y-4 sm:space-y-6 mb-12 sm:mb-16 md:mb-20">
         <p className="text-paper-dim text-base sm:text-lg font-light leading-relaxed text-pretty">
-          I'm Twidy Kwae, a Computer Science student at Taylor University concentrating in Artificial Intelligence and Machine Learning, with a minor in Data Science. I work at the intersection of data science, AI, and ML systems: turning large, messy datasets into models, and building the pipelines that run them. My aim is a career in the data science, AI, and machine learning field. Entrepreneurship pulls at me too: alongside Cadence, my academic planning product, I'm building a fitness clothing brand and a cologne brand, and I expect to keep starting things.
+          I turn messy data into meaningful insights through data engineering, machine learning, and AI.
         </p>
 
         <div className="flex justify-center pt-6 sm:pt-8 md:pt-11">
