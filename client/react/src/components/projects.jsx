@@ -3,7 +3,8 @@ import SectionHeading from "./sectionHeading.jsx";
 
 const projects = [
     {
-        name: "fragrance family prediction",
+        name: "Fragrance Family Prediction",
+        image: "/projects/fragrance.svg",
         kind: "Machine learning · Course research",
         tags: ["Python", "pandas", "scikit-learn"],
         description:
@@ -14,15 +15,17 @@ const projects = [
         ],
     },
     {
-        name: "customer churn prediction",
+        name: "Customer Churn Prediction",
+        image: "/projects/churn.svg",
         kind: "Machine learning",
         tags: ["Python", "XGBoost", "scikit-learn"],
         description:
-            "Built a churn pipeline that tunes six models, from decision trees to an MLP, on validation AUC, then engineered a Days Late feature that pushed XGBoost to 0.948 AUC.",
+            "Built a churn pipeline that tunes six models, from decision trees to an MLP, on validation AUC, with XGBoost scoring best at 0.948 AUC.",
         links: [{ label: "code", href: "https://github.com/twidykwae/customer-churn" }],
     },
     {
-        name: "spoken language identification",
+        name: "Spoken Language Identification",
+        image: "/projects/spoken.svg",
         kind: "Gloo Hackathon",
         tags: ["JavaScript", "Meta MMS"],
         description:
@@ -30,7 +33,8 @@ const projects = [
         links: [{ label: "code", href: "https://github.com/twidykwae/gloo-hackathon" }],
     },
     {
-        name: "learn evenki",
+        name: "Learn Evenki",
+        image: "/projects/evenki.svg",
         kind: "LightSys Code-a-Thon · On Google Play",
         tags: ["Kotlin", "Jetpack Compose", "TarsosDSP"],
         description:
@@ -38,28 +42,32 @@ const projects = [
         links: [{ label: "code", href: "https://github.com/twidykwae" }],
     },
     {
-        name: "nba win probability",
+        name: "NBA Win Probability",
+        image: "/projects/nba-win.svg",
         kind: "Sports analytics",
         tags: ["Python", "scikit-learn", "Streamlit"],
         description: "Trained a logistic regression model on NBA game data and served it in a Streamlit app, estimating 2025/26 win probabilities at 95% accuracy.",
         links: [{ label: "code", href: "https://github.com/twidykwae/nba-win-probability-predictor" }],
     },
     {
-        name: "three-point evolution",
+        name: "Three-Point Evolution",
+        image: "/projects/three-point.svg",
         kind: "Data visualization",
         tags: ["Python", "pandas", "Bokeh"],
         description: "Analyzed 47 seasons of NBA data with pandas and built interactive Bokeh charts showing how the three-pointer reshaped the game.",
         links: [{ label: "code", href: "https://github.com/twidykwae/NBA_three_point" }],
     },
     {
-        name: "ai battleship player",
+        name: "AI Battleship Player",
+        image: "/projects/battleship.svg",
         kind: "Game AI",
         tags: ["C++", "Monte Carlo"],
         description: "Built a C++ Battleship AI that uses probability-based targeting and learns opponents' shot patterns, winning 80% of games against other agents.",
         links: [{ label: "code", href: "https://github.com/twidykwae/cpp-ai-battleship" }],
     },
     {
-        name: "common lisp expert system",
+        name: "Common Lisp Expert System",
+        image: "/projects/lisp.svg",
         kind: "Expert systems",
         tags: ["Common Lisp"],
         description: "Built a rule-based expert system that proves goals with backward chaining and explains each step of its reasoning.",
@@ -77,6 +85,13 @@ export default function Projects() {
                         key={project.name}
                         className="flex flex-col border border-divider rounded-lg p-6 hover:border-paper-faint transition-colors duration-200"
                     >
+                        <img
+                            src={project.image}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            className="project-art w-full aspect-[320/140] rounded-md mb-5"
+                        />
                         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-paper-soft mb-2">
                             {project.kind}
                         </p>

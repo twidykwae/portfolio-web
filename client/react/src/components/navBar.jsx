@@ -39,9 +39,9 @@ export default function NavBar() {
         "text-[16px] text-paper hover:opacity-70 transition-opacity duration-200 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2";
 
     const sections = [
-        { id: "experience", label: "experience" },
-        { id: "projects", label: "projects" },
-        { id: "contact", label: "connect" },
+        { id: "experience", label: "Experience" },
+        { id: "projects", label: "Projects" },
+        { id: "contact", label: "Connect" },
     ];
 
     return (
@@ -57,8 +57,8 @@ export default function NavBar() {
                 ))}
             </div>
             <div className="flex gap-4 sm:gap-8">
-                <Link to="/photography" className={linkCls}>photography</Link>
-                <a href="/my_resume.pdf" target="_blank" rel="noopener noreferrer" className={linkCls}>resume</a>
+                <Link to="/photography" className={linkCls}>Photography</Link>
+                <a href="/my_resume.pdf" target="_blank" rel="noopener noreferrer" className={linkCls}>Resume</a>
             </div>
             <button
                 onClick={toggleTheme}

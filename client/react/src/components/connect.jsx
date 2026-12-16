@@ -31,7 +31,7 @@ export default function Connect() {
             </svg>
           </a>
           <a href="/my_resume.pdf" target="_blank" rel="noopener noreferrer" className="text-[16px] text-paper hover:opacity-70 transition-opacity duration-200">
-            resume
+            Resume
           </a>
         </div>
     </section>

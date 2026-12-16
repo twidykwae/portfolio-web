@@ -9,13 +9,9 @@ export default function Hero() {
             <h1 className="text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] mb-4">
                 Twidy Kwae
             </h1>
-            <p className="inline-flex items-center gap-2 text-[13px] text-paper-soft mb-6">
+            <p className="inline-flex items-center gap-2 text-[13px] text-paper-soft mb-8">
                 <span className="status-dot" aria-hidden="true" />
                 CS @ Taylor University · AI &amp; Machine Learning · Data Science minor
-            </p>
-            <p className="text-[17px] leading-relaxed max-w-[560px] mb-7">
-                I turn messy data into meaningful insights. I love talking about data science, machine
-                learning, and research.
             </p>
             <div className="flex flex-wrap items-center gap-5 text-[14px]">
                 <a

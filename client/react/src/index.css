@@ -71,6 +71,11 @@
   }
 }
 
+/* Project illustrations are drawn for the cream theme; flip them in dark mode. */
+html.theme-dark .project-art {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
 /* Green "status" dot from the intro, blinking gently. */
 .status-dot {
   width: 7px;
