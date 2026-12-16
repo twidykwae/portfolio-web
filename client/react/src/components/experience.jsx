@@ -5,6 +5,7 @@ const experiences = [
     {
         position: "Technology Specialist Intern",
         company: "Taylor University Center for Innovation & Entrepreneurship",
+        logo: "/logos/taylor.png",
         location: "Upland, Indiana",
         duration: "August 2025 to Present",
         description: [
@@ -17,6 +18,7 @@ const experiences = [
     {
         position: "IT Student Supervisor",
         company: "Taylor University Information Technology",
+        logo: "/logos/taylor.png",
         location: "Upland, Indiana",
         duration: "August 2025 to Present",
         description: [
@@ -28,6 +30,7 @@ const experiences = [
     {
         position: "Software Engineering Intern",
         company: "Aprize PBC",
+        logo: "/logos/aprize.png",
         location: "Upland, Indiana",
         duration: "June 2026 to August 2026",
         description: [
@@ -38,6 +41,7 @@ const experiences = [
     {
         position: "Undergraduate Researcher",
         company: "Taylor University Computer Science and Engineering",
+        logo: "/logos/taylor.png",
         location: "Upland, Indiana",
         duration: "June 2026 to July 2026",
         description: [
@@ -50,6 +54,7 @@ const experiences = [
 const research = [
     {
         pill: "October 2026",
+        logo: "/logos/gloo.png",
         title: "Spoken language identification for sharing the gospel",
         meta: "Gloo Hackathon · Python / FastAPI · Meta MMS language ID",
         prose:
@@ -60,6 +65,7 @@ const research = [
     },
     {
         pill: "In progress · 2026",
+        logo: "/logos/taylor.png",
         title: "Flight software for a student built CubeSat",
         meta: "Taylor University Computer Science and Engineering · undergraduate research",
         prose:
@@ -70,6 +76,7 @@ const research = [
     },
     {
         pill: "March 2025",
+        logo: "/logos/lightsys.png",
         title: "Speech recognition for the endangered Evenki language",
         meta: "LightSys Codeathon · Android / Kotlin · MFCC + DTW",
         prose:
@@ -80,7 +87,7 @@ const research = [
     }
 ];
 
-function Row({ id, open, onToggle, heading, sub, date, children }) {
+function Row({ id, open, onToggle, heading, sub, date, logo, children }) {
     return (
         <div className={`border-b border-divider first:border-t ${open ? "is-open" : ""}`}>
             <button
@@ -90,11 +97,21 @@ function Row({ id, open, onToggle, heading, sub, date, children }) {
                 aria-controls={`${id}-body`}
                 className="group w-full flex justify-between items-baseline gap-4 py-[22px] text-left focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
             >
+                <span className="flex items-start gap-3">
+                    {logo && (
+                        <img
+                            src={logo}
+                            alt=""
+                            aria-hidden="true"
+                            className="w-5 h-5 mt-[3px] rounded-[3px] object-contain shrink-0"
+                        />
+                    )}
                 <span className="flex flex-col gap-1">
                     <span className="font-mono text-[0.92rem] tracking-[0.04em] uppercase transition-colors duration-150 group-hover:text-accent">
                         {heading}
                     </span>
                     <span className="text-[0.9rem] text-paper-soft">{sub}</span>
+                </span>
                 </span>
                 <span className="font-mono text-[0.72rem] text-paper-soft whitespace-nowrap pl-4 flex items-center">
                     {date}
@@ -160,6 +177,7 @@ export default function Experience() {
                             heading={item.company}
                             sub={`${item.position} · ${item.location}`}
                             date={item.duration}
+                            logo={item.logo}
                         >
                             <Bullets items={item.description} />
                         </Row>
@@ -172,7 +190,7 @@ export default function Experience() {
                     prefix="res"
                     items={research}
                     render={(item, i, row) => (
-                        <Row key={i} {...row} heading={item.title} sub={item.meta} date={item.pill}>
+                        <Row key={i} {...row} heading={item.title} sub={item.meta} date={item.pill} logo={item.logo}>
                             <p className="text-[0.97rem] text-paper-dim mb-4 text-pretty">{item.prose}</p>
                             <div className="flex flex-wrap gap-6">
                                 {item.links.map((link, j) => (
