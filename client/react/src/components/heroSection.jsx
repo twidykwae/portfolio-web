@@ -1,28 +1,37 @@
 import React from "react";
-import { eyebrow, underlineLink } from "./section.jsx";
 
 export default function Hero() {
     return (
-        <section id="about" className="bg-ink text-paper">
-            <div className="max-w-[900px] mx-auto px-6 pt-16 sm:pt-24 pb-12 sm:pb-16">
-                <div>
-                    <div>
-                        <div className={`${eyebrow} mb-4`}>Computer Science · Taylor University</div>
-                        <h1 className="font-display font-semibold text-[clamp(2.8rem,7vw,5rem)] leading-[1.05] tracking-[-0.02em] mb-5 text-balance">
-                            Twidy Kelvin <em className="italic text-accent">Kwae</em>
-                        </h1>
-                        <div className="font-mono text-[0.8rem] tracking-[0.04em] text-paper-soft leading-[1.8] mb-6">
-                            AI/ML Concentration &nbsp;·&nbsp; Data Science Minor
-                        </div>
-                        <p className="text-[1.05rem] max-w-[500px] text-paper-dim text-pretty">
-                            I turn messy data into meaningful insights through data engineering,
-                            machine learning, and AI.
-                        </p>
-                        <a href="/my_resume.pdf" target="_blank" rel="noopener noreferrer" className={`${underlineLink} mt-6`}>
-                            Download my resume ↓
-                        </a>
-                    </div>
-                </div>
+        <section id="about" className="pt-6 pb-14">
+            <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-paper-soft mb-4">
+                Student Researcher &amp; Data Science Intern · Taylor Data Mine
+            </p>
+            <h1 className="text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] mb-4">
+                Twidy Kwae
+            </h1>
+            <p className="inline-flex items-center gap-2 text-[13px] text-paper-soft mb-6">
+                <span className="status-dot" aria-hidden="true" />
+                CS @ Taylor University · AI &amp; Machine Learning · Data Science minor
+            </p>
+            <p className="text-[17px] leading-relaxed max-w-[560px] mb-7">
+                I turn messy data into meaningful insights. I love talking about data science, machine
+                learning, and research.
+            </p>
+            <div className="flex flex-wrap items-center gap-5 text-[14px]">
+                <a
+                    href="/my_resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium border-b border-paper pb-0.5 hover:opacity-60 transition-opacity duration-200"
+                >
+                    Download my resume <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                    href="mailto:twidykwae20@gmail.com"
+                    className="text-paper-soft hover:text-paper transition-colors duration-200"
+                >
+                    let's chat →
+                </a>
             </div>
         </section>
     );

@@ -5,40 +5,40 @@
 
 @layer base {
   :root {
-    /* Light theme (default): warm cream paper, ink text, terracotta accent */
+    /* cream paper from stefansoh.com, black ink, opacity-style grays */
     --color-ink: #F7F4EE;
-    --color-ink-deep: #FBF9F5;
-    --color-paper: #1A1815;
-    --color-paper-dim: #3F3B36;
-    --color-paper-soft: #6F6A64;
-    --color-paper-faint: #8C867E;
+    --color-ink-deep: #EDE8DF;
+    --color-paper: #000000;
+    --color-paper-dim: #333333;
+    --color-paper-soft: #666666;
+    --color-paper-faint: #999999;
     --color-divider: #DDD8CF;
-    --color-divider-soft: #E9E4DB;
-    --color-accent: #C1603E;
-    --color-accent-deep: #A9502F;
-    --color-accent-hover: #8F4226;
+    --color-divider-soft: #EDE8DF;
+    --color-accent: #000000;
+    --color-accent-deep: #000000;
+    --color-accent-hover: #333333;
     color-scheme: light;
   }
 
   html.theme-dark {
-    /* Dark theme: warm charcoal, same terracotta family */
-    --color-ink: #1A1815;
-    --color-ink-deep: #211F1B;
-    --color-paper: #F2EEE6;
-    --color-paper-dim: #D6D0C6;
-    --color-paper-soft: #A39D94;
-    --color-paper-faint: #7D776F;
-    --color-divider: #34302A;
-    --color-divider-soft: #2A2722;
-    --color-accent: #D9774F;
-    --color-accent-deep: #C1603E;
-    --color-accent-hover: #A9502F;
+    --color-ink: #000000;
+    --color-ink-deep: #1a1a1a;
+    --color-paper: #ffffff;
+    --color-paper-dim: #cccccc;
+    --color-paper-soft: #999999;
+    --color-paper-faint: #666666;
+    --color-divider: #262626;
+    --color-divider-soft: #1a1a1a;
+    --color-accent: #ffffff;
+    --color-accent-deep: #ffffff;
+    --color-accent-hover: #cccccc;
     color-scheme: dark;
   }
 
   html {
     background-color: var(--color-ink);
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
   * {
     scroll-behavior: smooth;
@@ -46,9 +46,11 @@
   body {
     background-color: var(--color-ink);
     color: var(--color-paper);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 17px;
-    line-height: 1.75;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
   img {
@@ -67,6 +69,20 @@
   ::selection {
     color: var(--color-ink);
   }
+}
+
+/* Green "status" dot from the intro, blinking gently. */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #22c55e;
+  display: inline-block;
+  animation: status-blink 2s ease-in-out infinite;
+}
+@keyframes status-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
 /* Theme transition: enabled only during the swap so hover/focus stay snappy. */

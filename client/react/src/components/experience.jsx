@@ -1,214 +1,148 @@
 import React, { useState } from "react";
-import { Section } from "./section.jsx";
+import SectionHeading from "./sectionHeading.jsx";
 
 const experiences = [
     {
-        position: "Technology Specialist Intern",
-        company: "Taylor University Center for Innovation & Entrepreneurship",
+        company: "Taylor Data Mine",
+        partner: "with Aprize PBC",
+        title: "Student Researcher & Data Science Intern",
         logo: "/logos/taylor.png",
-        location: "Upland, Indiana",
-        duration: "August 2025 to Present",
-        description: [
-            "Built a live data dashboard on a Zite database, giving CIE leadership on-demand visibility into program metrics",
-            "Launched a student outreach website for the CIE's Founders Fellows Lunch series with auto-updating session listings",
-            "Used AI-assisted development and Zite to rapidly ship event registration forms, streamlining student sign-ups",
-            "Provide technical troubleshooting and support for CIE staff, devices, and event technology"
-        ]
+        date: "Fall 2026 – Present",
+        story:
+            "I'm on a team of three led by Dr. Amish Mishra, working with Aprize PBC. We bring public financial data and other data sources into a shared sandbox, then test which ones actually add value to Aprize's nonprofit financial data products.",
+        highlights: [
+            "Ingest public financial data and other sources into a shared sandbox",
+            "Present findings at weekly research meetings; the sources we recommend guide what Aprize builds next",
+        ],
     },
     {
-        position: "IT Student Supervisor",
-        company: "Taylor University Information Technology",
-        logo: "/logos/taylor.png",
-        location: "Upland, Indiana",
-        duration: "August 2025 to Present",
-        description: [
-            "Supervise and coordinate the IT student staff, training new technicians and ensuring consistent, quality service",
-            "Manage the help desk ticket queue in TeamDynamix (TDX), triaging, routing, and tracking requests to timely resolution",
-            "Set up and configure faculty computers and troubleshoot hardware, software, network, and account issues across campus"
-        ]
-    },
-    {
-        position: "Software Engineering Intern",
         company: "Aprize PBC",
+        title: "Software Engineering Intern",
         logo: "/logos/aprize.png",
-        location: "Upland, Indiana",
-        duration: "June 2026 to August 2026",
-        description: [
-            "Developed a high-performance data pipeline processing 30M+ financial records with concurrent processing and cloud infrastructure on Microsoft Fabric, achieving 5 to 15x speed improvements and handling 200MB+ datasets with automatic retry and recovery",
-            "Developed automated financial analysis tools with interactive visualizations (Sankey diagrams, scatter plots) and PDF reporting capabilities, enabling clients to identify trends and insights from large-scale organizational financial data"
-        ]
+        date: "Summer 2026",
+        story:
+            "Aprize helps nonprofits understand their finances, and that means working with very large datasets. I spent the summer on the data side, making the pipeline faster and building tools clients use to read their numbers.",
+        highlights: [
+            "Built a Microsoft Fabric pipeline that moves 30M+ nonprofit financial records with parallel processing and automatic retries, running 5 to 15x faster",
+            "Built Sankey diagrams, scatter plots, and automatic PDF reports so clients can spot trends in their data",
+        ],
     },
     {
-        position: "Undergraduate Researcher",
-        company: "Taylor University Computer Science and Engineering",
+        company: "Taylor University Small Satellite Program",
+        title: "Undergraduate Researcher · Advisor: Dr. Stefan Brandle",
         logo: "/logos/taylor.png",
-        location: "Upland, Indiana",
-        duration: "June 2026 to July 2026",
-        description: [
-            "Developed a Python telemetry pipeline for a student CubeSat polling the NSL satellite API, decoding binary sensor packets and archiving to SQLite with public dashboard mirroring",
-            "Created a CesiumJS satellite tracker; co-authored a published paper and presented findings at a conference"
-        ]
-    }
+        date: "Summer 2026",
+        story:
+            "Our team flew a CubeSat with a LEGO robotics payload. My part was getting its data back down to Earth and making the mission something people could follow live.",
+        highlights: [
+            "Built the pipeline that polls the satellite API over Iridium, decodes sensor packets, and stores readings in SQLite",
+            "Built a real-time CesiumJS satellite tracker and live dashboard",
+            "Co-authored a paper and presented a poster I designed at SSC26",
+        ],
+        link: { label: "Project record", href: "https://pillars.taylor.edu/cse-faculty-student-projects/1/" },
+    },
+    {
+        company: "Taylor University Center for Innovation & Entrepreneurship",
+        title: "Technology Specialist Intern",
+        logo: "/logos/taylor.png",
+        date: "Aug 2025 – Present",
+        story:
+            "I build the tools the CIE uses to run its programs, so leadership can see how things are going and students can find and sign up for events.",
+        highlights: [
+            "Built a live Zite dashboard so CIE leadership can check program metrics whenever they need them",
+            "Launched the Founders Fellows Lunch website with self-updating session listings and event sign-up forms",
+        ],
+    },
+    {
+        company: "Taylor University Information Technology",
+        title: "IT Student Supervisor",
+        logo: "/logos/taylor.png",
+        date: "Aug 2025 – Present",
+        story:
+            "I help keep campus tech running by training new technicians, supervising the student staff, and running the TeamDynamix help desk queue so requests reach the right person.",
+        highlights: [],
+    },
 ];
 
-const research = [
-    {
-        pill: "October 2026",
-        logo: "/logos/gloo.png",
-        title: "Spoken language identification for sharing the gospel",
-        meta: "Gloo Hackathon · Python / FastAPI · Meta MMS language ID",
-        prose:
-            "Built a speech recognition tool with my team that listens to a short recording of someone speaking, detects their language, and then provides the gospel in that language, so a person can hear it in the words they know best.",
-        links: [
-            { label: "Repository", href: "https://github.com/twidykwae/gloo-hackathon" }
-        ]
-    },
-    {
-        pill: "In progress · 2026",
-        logo: "/logos/taylor.png",
-        title: "Flight software for a student built CubeSat",
-        meta: "Taylor University Computer Science and Engineering · undergraduate research",
-        prose:
-            "Contributing to a collaborative research publication by developing flight software for a student built CubeSat under faculty supervision, building the mission routines that handle onboard data and ground communication for a small satellite platform.",
-        links: [
-            { label: "Project record", href: "https://pillars.taylor.edu/cse-faculty-student-projects/1/" }
-        ]
-    },
-    {
-        pill: "March 2025",
-        logo: "/logos/lightsys.png",
-        title: "Speech recognition for the endangered Evenki language",
-        meta: "LightSys Codeathon · Android / Kotlin · MFCC + DTW",
-        prose:
-            "Put a working speech recognizer in students' hands on Google Play and RuStore by building an MFCC and Dynamic Time Warping pipeline for an Android app that teaches Evenki, an endangered language spoken by indigenous communities across Russia and China.",
-        links: [
-            { label: "Repository", href: "https://github.com/twidykwae" }
-        ]
-    }
-];
-
-function Row({ id, open, onToggle, heading, sub, date, logo, children }) {
+function Row({ item, defaultOpen }) {
+    const [open, setOpen] = useState(defaultOpen);
+    const id = `exp-${item.company.replace(/\W+/g, "-").toLowerCase()}`;
     return (
-        <div className={`border-b border-divider first:border-t ${open ? "is-open" : ""}`}>
+        <div className="border-b border-divider first:border-t">
             <button
                 type="button"
-                onClick={onToggle}
+                onClick={() => setOpen(!open)}
                 aria-expanded={open}
-                aria-controls={`${id}-body`}
-                className="group w-full flex justify-between items-baseline gap-4 py-[22px] text-left focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+                aria-controls={id}
+                className="group w-full flex items-start justify-between gap-4 py-5 text-left focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
-                <span className="flex items-start gap-3">
-                    {logo && (
-                        <img
-                            src={logo}
-                            alt=""
-                            aria-hidden="true"
-                            className="w-5 h-5 mt-[3px] rounded-[3px] object-contain shrink-0"
-                        />
-                    )}
-                <span className="flex flex-col gap-1">
-                    <span className="font-mono text-[0.92rem] tracking-[0.04em] uppercase transition-colors duration-150 group-hover:text-accent">
-                        {heading}
-                    </span>
-                    <span className="text-[0.9rem] text-paper-soft">{sub}</span>
-                </span>
-                </span>
-                <span className="font-mono text-[0.72rem] text-paper-soft whitespace-nowrap pl-4 flex items-center">
-                    {date}
+                <div className="flex items-start gap-3 min-w-0">
+                    <img
+                        src={item.logo}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-5 h-5 mt-0.5 rounded-[3px] object-contain shrink-0"
+                    />
+                    <div className="min-w-0">
+                        <p className="text-[15px] font-medium group-hover:opacity-70 transition-opacity duration-200">
+                            {item.company}
+                            {item.partner && <span className="text-paper-soft font-normal"> {item.partner}</span>}
+                        </p>
+                        <p className="text-[14px] text-paper-soft mt-0.5">{item.title}</p>
+                        <p className="sm:hidden text-[13px] text-paper-faint mt-0.5">{item.date}</p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-3 shrink-0 pt-0.5">
+                    <span className="hidden sm:inline text-[13px] text-paper-soft whitespace-nowrap">{item.date}</span>
                     <span
                         aria-hidden="true"
-                        className={`inline-block ml-3 text-accent text-[1.1rem] transition-transform duration-200 ${open ? "rotate-90" : ""}`}
+                        className={`text-paper-soft text-lg leading-none transition-transform duration-200 ${open ? "rotate-90" : ""}`}
                     >
                         ›
                     </span>
-                </span>
+                </div>
             </button>
             <div
-                id={`${id}-body`}
-                className="grid transition-[grid-template-rows] duration-300 ease-out"
-                style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+                id={id}
+                className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
                 <div className="overflow-hidden">
-                    <div className="pb-7 max-w-[660px]">{children}</div>
+                    <div className="pl-8 pb-6 max-w-[680px]">
+                        <p className="text-[15px] leading-relaxed text-paper-dim">{item.story}</p>
+                        {item.highlights.length > 0 && (
+                            <ul className="mt-4 space-y-2">
+                                {item.highlights.map((h) => (
+                                    <li key={h} className="relative pl-5 text-[14px] text-paper-soft leading-relaxed">
+                                        <span aria-hidden="true" className="absolute left-0 text-paper">•</span>
+                                        {h}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                        {item.link && (
+                            <a
+                                href={item.link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block mt-4 text-[13px] font-medium border-b border-paper pb-0.5 hover:opacity-60 transition-opacity duration-200"
+                            >
+                                {item.link.label} →
+                            </a>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>
     );
 }
 
-function Bullets({ items }) {
-    return (
-        <ul className="list-none space-y-2.5">
-            {items.map((line, i) => (
-                <li key={i} className="relative pl-5 text-[0.93rem] text-paper-dim text-pretty before:content-['•'] before:absolute before:left-0 before:text-accent">
-                    {line}
-                </li>
-            ))}
-        </ul>
-    );
-}
-
-function Accordion({ prefix, items, render }) {
-    const [openIndex, setOpenIndex] = useState(0);
-    return (
-        <div>
-            {items.map((item, i) =>
-                render(item, i, {
-                    id: `${prefix}-${i}`,
-                    open: openIndex === i,
-                    onToggle: () => setOpenIndex(openIndex === i ? -1 : i),
-                })
-            )}
-        </div>
-    );
-}
-
 export default function Experience() {
     return (
-        <>
-            <Section id="experience" title="Experience">
-                <Accordion
-                    prefix="exp"
-                    items={experiences}
-                    render={(item, i, row) => (
-                        <Row
-                            key={i}
-                            {...row}
-                            heading={item.company}
-                            sub={`${item.position} · ${item.location}`}
-                            date={item.duration}
-                            logo={item.logo}
-                        >
-                            <Bullets items={item.description} />
-                        </Row>
-                    )}
-                />
-            </Section>
-
-            <Section id="research" title="Research & Hackathons">
-                <Accordion
-                    prefix="res"
-                    items={research}
-                    render={(item, i, row) => (
-                        <Row key={i} {...row} heading={item.title} sub={item.meta} date={item.pill} logo={item.logo}>
-                            <p className="text-[0.97rem] text-paper-dim mb-4 text-pretty">{item.prose}</p>
-                            <div className="flex flex-wrap gap-6">
-                                {item.links.map((link, j) => (
-                                    <a
-                                        key={j}
-                                        href={link.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="font-mono text-[0.82rem] text-accent border-b border-accent pb-0.5 hover:opacity-70 transition-opacity duration-150"
-                                    >
-                                        {link.label} →
-                                    </a>
-                                ))}
-                            </div>
-                        </Row>
-                    )}
-                />
-            </Section>
-        </>
+        <section id="experience" className="py-12">
+            <SectionHeading>Experience</SectionHeading>
+            {experiences.map((item, i) => (
+                <Row key={item.company} item={item} defaultOpen={i === 0} />
+            ))}
+        </section>
     );
 }

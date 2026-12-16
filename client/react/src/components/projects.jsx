@@ -1,125 +1,116 @@
 import React from "react";
-import { Section } from "./section.jsx";
+import SectionHeading from "./sectionHeading.jsx";
 
 const projects = [
     {
-        name: "Fragrance Family Prediction",
-        tag: "Machine Learning",
+        name: "fragrance family prediction",
+        kind: "Machine learning · Course research",
         tags: ["Python", "pandas", "scikit-learn"],
-        description: "Can a perfume's notes alone reveal its family? Merged 34,565 perfumes from Parfumo and Fragrantica into a leakage-safe set of 17,858 and encoded 2,929 notes. Middle notes carry the most signal, and a simple linear model ties a neural net at about 84% accuracy, 2.7x a random guess.",
-        image: "/fragrance-model-comparison.png",
+        description:
+            "Built an ML pipeline that predicts a perfume's family from its notes alone, trained on 17,858 perfumes. The MLP scored 83.8% test accuracy, Logistic Regression 83.1%, and kNN 74.5%.",
         links: [
             { label: "report", href: "/reports/fragrance-families-report.pdf" },
             { label: "code", href: "https://github.com/twidykwae/fragrance-prediction" },
         ],
     },
     {
-        name: "Customer Churn Prediction",
-        tag: "Machine Learning",
+        name: "customer churn prediction",
+        kind: "Machine learning",
         tags: ["Python", "XGBoost", "scikit-learn"],
-        description: "Tuned and compared six models on validation AUC to predict which customers will leave. An engineered Days Late feature lifted XGBoost to 0.948 AUC.",
-        image: "/churn-days-late.png",
+        description:
+            "Built a churn pipeline that tunes six models, from decision trees to an MLP, on validation AUC, then engineered a Days Late feature that pushed XGBoost to 0.948 AUC.",
         links: [{ label: "code", href: "https://github.com/twidykwae/customer-churn" }],
     },
     {
-        name: "NBA Win Probability Prediction",
-        tag: "Machine Learning",
-        tags: ["Python", "Logistic Regression", "Streamlit"],
-        description: "A logistic regression classifier that estimates NBA win probabilities on the 2025/26 season, reaching 95% accuracy and 94% recall.",
-        image: "/Screenshot 2025-12-28 234408.png",
+        name: "spoken language identification",
+        kind: "Gloo Hackathon",
+        tags: ["JavaScript", "Meta MMS"],
+        description:
+            "Built a speech app on Meta's MMS model that identifies 4,017 languages on-device and matches them to Global Recordings Network's 6,816-language catalog, so speakers hear audio in their own tongue.",
+        links: [{ label: "code", href: "https://github.com/twidykwae/gloo-hackathon" }],
+    },
+    {
+        name: "learn evenki",
+        kind: "LightSys Code-a-Thon · On Google Play",
+        tags: ["Kotlin", "Jetpack Compose", "TarsosDSP"],
+        description:
+            "Built an Android app that scores pronunciation of an endangered language with MFCC features and DTW alignment, shipped on Google Play and RuStore.",
+        links: [{ label: "code", href: "https://github.com/twidykwae" }],
+    },
+    {
+        name: "nba win probability",
+        kind: "Sports analytics",
+        tags: ["Python", "scikit-learn", "Streamlit"],
+        description: "Trained a logistic regression model on NBA game data and served it in a Streamlit app, estimating 2025/26 win probabilities at 95% accuracy.",
         links: [{ label: "code", href: "https://github.com/twidykwae/nba-win-probability-predictor" }],
     },
     {
-        name: "Three-Point Evolution",
-        tag: "Data Analysis",
+        name: "three-point evolution",
+        kind: "Data visualization",
         tags: ["Python", "pandas", "Bokeh"],
-        description: "47 seasons of NBA data tracing how the three-point shot reshaped the game, and where the Warriors pulled ahead of the league.",
-        image: "/three-point-trend.png",
+        description: "Analyzed 47 seasons of NBA data with pandas and built interactive Bokeh charts showing how the three-pointer reshaped the game.",
         links: [{ label: "code", href: "https://github.com/twidykwae/NBA_three_point" }],
     },
     {
-        name: "AI Battleship Player",
-        tag: "Game AI",
+        name: "ai battleship player",
+        kind: "Game AI",
         tags: ["C++", "Monte Carlo"],
-        description: "A game AI using probabilistic targeting and Monte Carlo simulation that wins 80% of games against competing agents.",
-        image: "/Screenshot 2025-08-18 170553.png",
+        description: "Built a C++ Battleship AI that uses probability-based targeting and learns opponents' shot patterns, winning 80% of games against other agents.",
         links: [{ label: "code", href: "https://github.com/twidykwae/cpp-ai-battleship" }],
     },
     {
-        name: "Common Lisp Expert System",
-        tag: "Expert Systems",
+        name: "common lisp expert system",
+        kind: "Expert systems",
         tags: ["Common Lisp"],
-        description: "A rule-based expert system that proves logical goals with backward chaining and explains its reasoning step by step.",
-        image: "/Screenshot 2026-02-22 031013.png",
+        description: "Built a rule-based expert system that proves goals with backward chaining and explains each step of its reasoning.",
         links: [{ label: "code", href: "https://github.com/Mach417/cos280-expert-system" }],
     },
 ];
 
-const linkCls =
-    "font-mono text-[0.78rem] text-paper-soft hover:text-accent underline decoration-divider underline-offset-4 hover:decoration-accent transition-colors duration-150 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2";
-
 export default function Projects() {
     return (
-        <Section id="projects" title="Projects">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {projects.map((project, index) => (
+        <section id="projects" className="py-12">
+            <SectionHeading>Projects</SectionHeading>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {projects.map((project) => (
                     <article
-                        key={index}
-                        className="group flex flex-col border border-divider rounded-[4px] bg-ink-deep overflow-hidden transition-colors duration-200 hover:border-accent"
+                        key={project.name}
+                        className="flex flex-col border border-divider rounded-lg p-6 hover:border-paper-faint transition-colors duration-200"
                     >
-                        {project.image && (
-                            <a
-                                href={project.links[0].href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                tabIndex={-1}
-                                aria-hidden="true"
-                                className="block h-44 overflow-hidden border-b border-divider"
-                            >
-                                <img
-                                    src={project.image}
-                                    alt=""
-                                    className="w-full h-full object-cover bg-white transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                                    loading="lazy"
-                                />
-                            </a>
-                        )}
-                        <div className="p-7 flex flex-col flex-1">
-                            <div className="font-mono text-[0.68rem] tracking-[0.1em] uppercase text-accent mb-2.5">
-                                {project.tag}
-                            </div>
-                            <div className="flex items-baseline justify-between gap-3 mb-3">
-                                <h3 className="font-display text-[1.2rem] font-medium leading-snug">
-                                    {project.name}
-                                </h3>
-                                <div className="flex items-baseline gap-1.5 shrink-0">
+                        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-paper-soft mb-2">
+                            {project.kind}
+                        </p>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 className="text-[16px] font-semibold">{project.name}</h3>
+                            {project.links.length > 0 && (
+                                <div className="flex items-center gap-2 text-[13px]">
                                     {project.links.map((link, i) => (
                                         <React.Fragment key={link.label}>
-                                            {i > 0 && <span className="text-paper-faint text-[0.78rem]">·</span>}
-                                            <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                                            {i > 0 && <span className="text-paper-faint">·</span>}
+                                            <a
+                                                href={link.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-paper-faint hover:text-paper transition-colors duration-200"
+                                            >
                                                 {link.label}
                                             </a>
                                         </React.Fragment>
                                     ))}
                                 </div>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5 mb-4">
-                                {project.tags.map((t) => (
-                                    <span
-                                        key={t}
-                                        className="font-mono text-[0.68rem] text-paper-soft border border-divider rounded-[3px] px-2 py-0.5"
-                                    >
-                                        {t}
-                                    </span>
-                                ))}
-                            </div>
-                            <p className="text-[0.92rem] text-paper-dim leading-relaxed text-pretty">
-                                {project.description}
-                            </p>
+                            )}
+                        </div>
+                        <p className="text-[15px] leading-relaxed text-paper-dim mb-4 text-pretty">{project.description}</p>
+                        <div className="flex flex-wrap gap-1.5 mt-auto">
+                            {project.tags.map((t) => (
+                                <span key={t} className="text-[12px] text-paper-soft bg-ink-deep px-2.5 py-0.5 rounded-full">
+                                    {t}
+                                </span>
+                            ))}
                         </div>
                     </article>
                 ))}
             </div>
-        </Section>
+        </section>
     );
 }
