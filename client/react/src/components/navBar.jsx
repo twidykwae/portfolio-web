@@ -22,7 +22,7 @@ export default function NavBar() {
     const [theme, setTheme] = useState("light");
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem("theme");
+        const savedTheme = localStorage.getItem("site-theme");
         const initialTheme = savedTheme === "dark" ? "dark" : "light";
         setTheme(initialTheme);
         applyTheme(initialTheme);
@@ -43,7 +43,7 @@ export default function NavBar() {
         const root = document.documentElement;
         root.classList.add("theme-transitioning");
         setTheme(nextTheme);
-        localStorage.setItem("theme", nextTheme);
+        localStorage.setItem("site-theme", nextTheme);
         applyTheme(nextTheme);
         window.setTimeout(() => {
             root.classList.remove("theme-transitioning");

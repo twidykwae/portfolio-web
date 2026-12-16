@@ -10,6 +10,13 @@ const projects = [
         link: "https://github.com/twidykwae/fragrance-prediction",
     },
     {
+        name: "Customer Churn Prediction",
+        tag: "Machine Learning",
+        description: "Predicted churn probability for each customer by tuning and comparing six models (Decision Tree, Random Forest, XGBoost, kNN, Logistic Regression and MLP) on validation AUC; an engineered Days Late feature lifted XGBoost to 0.948 validation AUC.",
+        image: "/churn-days-late.png",
+        link: "https://github.com/twidykwae/customer-churn",
+    },
+    {
         name: "NBA Win Probability Prediction",
         tag: "Machine Learning",
         description: "Developed and evaluated a logistic regression classifier estimating NBA win probabilities on the 2025/26 dataset, achieving 95% prediction accuracy and 94% recall.",
@@ -20,8 +27,8 @@ const projects = [
         name: "Three-Point Evolution",
         tag: "Data Analysis",
         description: "Analyzed 47 seasons of NBA data to trace how the three-point line reshaped the game, pairing statistical analysis with a narrative data-visualization walkthrough.",
-        image: "/three-point-analysis.png",
-        link: "https://github.com/twidykwae",
+        image: "/three-point-trend.png",
+        link: "https://github.com/twidykwae/NBA_three_point",
     },
     {
         name: "AI Battleship Player",
