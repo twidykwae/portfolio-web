@@ -134,7 +134,9 @@ This system explicitly rejects: the generic dev-portfolio template, bootcamp-sty
 - Two themes live in parallel (dark default, light toggle), both built on the same semantic tokens via CSS variables.
 - `prefers-reduced-motion` is respected globally.
 
-> **Palette note (current):** At the owner's request the site was reverted to a classic blue / black / white scheme: pure black (`#000`) page, white text, Tailwind-style neutral grays, and a single Signal Blue accent (`#3b82f6`, deep `#2563eb`, hover `#1d4ed8`). Light mode is a slate-white paper with the same blue accent. The Manuscript Ochre / warm-tinted-neutral guidance in the sections below is retained for historical context but no longer describes the shipped tokens; treat the front-matter `colors` block as the source of truth.
+> **Redesign note (December 2026, current):** The site now follows an editorial layout inspired by stefansoh.com: warm cream paper (`#F7F4EE`), ink text (`#1A1815`), one terracotta accent (`#C1603E`), hairline dividers (`#DDD8CF`), Fraunces for display headings, Georgia for body, and JetBrains Mono for uppercase labels, nav links and dates. Light is the default theme; dark is a warm charcoal (`html.theme-dark`). Layout is a single 900px column, a sticky hairline nav, accordion rows for Experience and Research, and two-column project cards. This supersedes the palette note below and the system-sans typography described in section 3.
+>
+> **Palette note (previous):** At the owner's request the site was reverted to a classic blue / black / white scheme: pure black (`#000`) page, white text, Tailwind-style neutral grays, and a single Signal Blue accent (`#3b82f6`, deep `#2563eb`, hover `#1d4ed8`). Light mode is a slate-white paper with the same blue accent. The Manuscript Ochre / warm-tinted-neutral guidance in the sections below is retained for historical context but no longer describes the shipped tokens; treat the front-matter `colors` block as the source of truth.
 
 ## 2. Colors: The Reading Room Palette
 

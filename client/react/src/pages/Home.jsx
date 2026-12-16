@@ -3,7 +3,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero from "../components/heroSection.jsx";
 import Experience from "../components/experience.jsx";
-import About from "../components/about.jsx";
 import Projects from "../components/projects.jsx";
 import BibleVerse from "../components/bibleVerse.jsx";
 import Contact from "../components/contact.jsx";
@@ -51,7 +50,6 @@ export default function Home() {
   return (
     <div ref={containerRef}>
       <Hero />
-      <About />
       <BibleVerse />
       <Experience />
       <Projects />

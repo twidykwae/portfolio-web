@@ -1,41 +1,33 @@
 import React from "react";
+import { eyebrow, underlineLink } from "./section.jsx";
 
 export default function Hero() {
     return (
-        <section id="home" className="bg-ink text-paper min-h-screen">
-            <div className="flex flex-col lg:flex-row items-center justify-between px-4 sm:px-8 md:px-16 lg:px-32 py-16 lg:py-32 mb-0">
-                <div className="flex-1 max-w-2xl w-full mb-8 lg:mb-0">
-                    <div className="mb-6 sm:mb-8">
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light leading-tight text-balance">
-                            Twidy Kelvin
+        <section id="about" className="bg-ink text-paper">
+            <div className="max-w-[900px] mx-auto px-6 pt-16 sm:pt-24 pb-12 sm:pb-16">
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-10 md:gap-12 items-center">
+                    <div>
+                        <div className={`${eyebrow} mb-4`}>Computer Science · Taylor University</div>
+                        <h1 className="font-display font-semibold text-[clamp(2.8rem,7vw,5rem)] leading-[1.05] tracking-[-0.02em] mb-5 text-balance">
+                            Twidy Kelvin <em className="italic text-accent">Kwae</em>
                         </h1>
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight text-accent text-balance">
-                            Kwae
-                        </h1>
-                    </div>
-
-                    <p className="text-base sm:text-lg text-paper-dim mb-8 sm:mb-12 lg:mb-16 max-w-lg font-light leading-relaxed text-pretty">
-                        CS student <span className="text-paper font-medium">Artificial Intelligence/Machine Learning Concentration.</span> Data Science Minor
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row sm:space-x-8 lg:space-x-16 space-y-4 sm:space-y-0 text-xs sm:text-sm">
-                        <div>
-                            <div className="text-paper-faint mb-2 tracking-wider uppercase font-semibold">School</div>
-                            <div className="text-paper font-light">Taylor University</div>
+                        <div className="font-mono text-[0.8rem] tracking-[0.04em] text-paper-soft leading-[1.8] mb-6">
+                            AI/ML Concentration &nbsp;·&nbsp; Data Science Minor
                         </div>
-                        <div>
-                            <div className="text-paper-faint mb-2 tracking-wider uppercase font-semibold">Contact</div>
-                            <div className="text-paper font-light break-words">twidy_kwae@taylor.edu &nbsp;·&nbsp; twidykwae20@gmail.com</div>
-                        </div>
+                        <p className="text-[1.05rem] max-w-[500px] text-paper-dim text-pretty">
+                            I turn messy data into meaningful insights through data engineering,
+                            machine learning, and AI.
+                        </p>
+                        <a href="/my_resume.pdf" target="_blank" rel="noopener noreferrer" className={`${underlineLink} mt-6`}>
+                            Download my resume ↓
+                        </a>
                     </div>
-                </div>
-                <div className="flex-1 flex justify-center lg:justify-end mt-8 lg:mt-0 w-full lg:w-auto">
-                    <div className="relative light-hero-image">
-                        <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 overflow-hidden outline-none">
+                    <div className="order-first md:order-none max-w-[240px] md:max-w-none">
+                        <div className="aspect-[4/5] rounded-[4px] overflow-hidden bg-[#2a2722] border border-divider">
                             <img
-                                src="/light-bg.jpg"
-                                alt="Light"
-                                className="w-full h-full object-contain outline-none select-none"
+                                src="/transparent-Photoroom.png"
+                                alt="Twidy Kelvin Kwae"
+                                className="w-full h-full object-cover object-[center_70%] scale-[1.35] origin-[50%_75%] select-none"
                                 draggable="false"
                             />
                         </div>
@@ -43,5 +35,5 @@ export default function Hero() {
                 </div>
             </div>
         </section>
-    )
+    );
 }

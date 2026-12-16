@@ -5,35 +5,35 @@
 
 @layer base {
   :root {
-    /* Dark theme: black / white / blue */
-    --color-ink: #000000;
-    --color-ink-deep: #111827;
-    --color-paper: #ffffff;
-    --color-paper-dim: #d1d5db;
-    --color-paper-soft: #9ca3af;
-    --color-paper-faint: #6b7280;
-    --color-divider: #1f2937;
-    --color-divider-soft: #374151;
-    --color-accent: #3b82f6;
-    --color-accent-deep: #2563eb;
-    --color-accent-hover: #1d4ed8;
-    color-scheme: dark;
+    /* Light theme (default): warm cream paper, ink text, terracotta accent */
+    --color-ink: #F7F4EE;
+    --color-ink-deep: #FBF9F5;
+    --color-paper: #1A1815;
+    --color-paper-dim: #3F3B36;
+    --color-paper-soft: #6F6A64;
+    --color-paper-faint: #8C867E;
+    --color-divider: #DDD8CF;
+    --color-divider-soft: #E9E4DB;
+    --color-accent: #C1603E;
+    --color-accent-deep: #A9502F;
+    --color-accent-hover: #8F4226;
+    color-scheme: light;
   }
 
-  html.theme-light {
-    /* Light theme: white / slate / blue */
-    --color-ink: #f8fafc;
-    --color-ink-deep: #ffffff;
-    --color-paper: #0f172a;
-    --color-paper-dim: #334155;
-    --color-paper-soft: #475569;
-    --color-paper-faint: #64748b;
-    --color-divider: #cbd5e1;
-    --color-divider-soft: #e2e8f0;
-    --color-accent: #2563eb;
-    --color-accent-deep: #1d4ed8;
-    --color-accent-hover: #1e40af;
-    color-scheme: light;
+  html.theme-dark {
+    /* Dark theme: warm charcoal, same terracotta family */
+    --color-ink: #1A1815;
+    --color-ink-deep: #211F1B;
+    --color-paper: #F2EEE6;
+    --color-paper-dim: #D6D0C6;
+    --color-paper-soft: #A39D94;
+    --color-paper-faint: #7D776F;
+    --color-divider: #34302A;
+    --color-divider-soft: #2A2722;
+    --color-accent: #D9774F;
+    --color-accent-deep: #C1603E;
+    --color-accent-hover: #A9502F;
+    color-scheme: dark;
   }
 
   html {
@@ -46,6 +46,9 @@
   body {
     background-color: var(--color-ink);
     color: var(--color-paper);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.75;
     overflow-x: hidden;
   }
   img {
@@ -61,14 +64,8 @@
     color: #ffffff;
   }
 
-  /* The glowing light bulb only reads on the dark hero; hide it in light mode. */
-  html.theme-light .light-hero-image {
-    display: none;
-  }
-
-  /* TK monogram is shipped white for the dark nav; flip it dark in light mode. */
-  html.theme-light .nav-logo {
-    filter: invert(1);
+  ::selection {
+    color: var(--color-ink);
   }
 }
 

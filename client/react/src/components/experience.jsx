@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { Section } from "./section.jsx";
 
 const experiences = [
     {
@@ -79,133 +80,117 @@ const research = [
     }
 ];
 
-function TimelineDot() {
+function Row({ id, open, onToggle, heading, sub, date, children }) {
     return (
-        <span
-            aria-hidden="true"
-            className="absolute left-[7px] md:left-1/2 top-1.5 md:top-2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-ink"
-        />
-    );
-}
-
-function DatePill({ children }) {
-    return (
-        <div className="pl-9 md:pl-0 md:pr-12 md:text-right mb-3 md:mb-0 md:pt-1">
-            <span className="inline-block rounded-full border border-divider-soft px-3 py-1 text-xs sm:text-sm text-paper-soft tabular-nums font-light">
-                {children}
-            </span>
+        <div className={`border-b border-divider first:border-t ${open ? "is-open" : ""}`}>
+            <button
+                type="button"
+                onClick={onToggle}
+                aria-expanded={open}
+                aria-controls={`${id}-body`}
+                className="group w-full flex justify-between items-baseline gap-4 py-[22px] text-left focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+            >
+                <span className="flex flex-col gap-1">
+                    <span className="font-mono text-[0.92rem] tracking-[0.04em] uppercase transition-colors duration-150 group-hover:text-accent">
+                        {heading}
+                    </span>
+                    <span className="text-[0.9rem] text-paper-soft">{sub}</span>
+                </span>
+                <span className="font-mono text-[0.72rem] text-paper-soft whitespace-nowrap pl-4 flex items-center">
+                    {date}
+                    <span
+                        aria-hidden="true"
+                        className={`inline-block ml-3 text-accent text-[1.1rem] transition-transform duration-200 ${open ? "rotate-90" : ""}`}
+                    >
+                        ›
+                    </span>
+                </span>
+            </button>
+            <div
+                id={`${id}-body`}
+                className="grid transition-[grid-template-rows] duration-300 ease-out"
+                style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+            >
+                <div className="overflow-hidden">
+                    <div className="pb-7 max-w-[660px]">{children}</div>
+                </div>
+            </div>
         </div>
     );
 }
 
-function TimelineList({ children }) {
+function Bullets({ items }) {
     return (
-        <ol className="relative mt-8 sm:mt-10">
-            <span
-                aria-hidden="true"
-                className="absolute left-[7px] md:left-1/2 top-2 bottom-2 w-px bg-divider md:-translate-x-1/2"
-            />
-            {children}
-        </ol>
+        <ul className="list-none space-y-2.5">
+            {items.map((line, i) => (
+                <li key={i} className="relative pl-5 text-[0.93rem] text-paper-dim text-pretty before:content-['•'] before:absolute before:left-0 before:text-accent">
+                    {line}
+                </li>
+            ))}
+        </ul>
     );
 }
 
-function ExperienceItem({ item }) {
+function Accordion({ prefix, items, render }) {
+    const [openIndex, setOpenIndex] = useState(0);
     return (
-        <li className="relative mb-8 sm:mb-10 md:grid md:grid-cols-2 md:gap-x-12 md:items-start">
-            <TimelineDot />
-            <DatePill>{item.duration}</DatePill>
-            <div className="pl-9 md:pl-12">
-                <div className="rounded-xl border border-divider bg-ink-deep p-5 sm:p-6">
-                    <h3 className="text-lg sm:text-xl font-semibold text-paper leading-snug">
-                        {item.position}
-                    </h3>
-                    <p className="mt-1 text-sm sm:text-base text-paper-soft font-light">
-                        {item.company} · {item.location}
-                    </p>
-                    <ul className="mt-4 text-sm sm:text-base leading-relaxed list-disc pl-5 space-y-2 text-paper-dim font-light marker:text-paper-faint">
-                        {item.description.map((line, i) => (
-                            <li key={i} className="text-pretty">{line}</li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-        </li>
-    );
-}
-
-function ResearchItem({ item }) {
-    return (
-        <li className="relative mb-8 sm:mb-10 md:grid md:grid-cols-2 md:gap-x-12 md:items-start">
-            <TimelineDot />
-            <DatePill>{item.pill}</DatePill>
-            <div className="pl-9 md:pl-12">
-                <div className="rounded-xl border border-divider bg-ink-deep p-5 sm:p-6">
-                    <h4 className="text-lg sm:text-xl font-semibold text-paper leading-snug text-balance">
-                        {item.title}
-                    </h4>
-                    <p className="mt-1 text-xs sm:text-sm text-paper-soft font-light">{item.meta}</p>
-                    <p className="mt-4 text-sm sm:text-base leading-relaxed text-paper-dim font-light text-pretty">
-                        {item.prose}
-                    </p>
-                    {item.links.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                            {item.links.map((link, i) => (
-                                <a
-                                    key={i}
-                                    href={link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 text-paper hover:text-accent font-medium transition-colors duration-200 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 rounded-sm"
-                                >
-                                    {link.label}
-                                    <svg
-                                        aria-hidden="true"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth={1.75}
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="w-3 h-3"
-                                    >
-                                        <path d="M7 17L17 7M9 7h8v8" />
-                                    </svg>
-                                </a>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </div>
-        </li>
+        <div>
+            {items.map((item, i) =>
+                render(item, i, {
+                    id: `${prefix}-${i}`,
+                    open: openIndex === i,
+                    onToggle: () => setOpenIndex(openIndex === i ? -1 : i),
+                })
+            )}
+        </div>
     );
 }
 
 export default function Experience() {
     return (
-        <section id="experience" className="bg-ink text-paper">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-12 sm:py-16">
-                <h2 className="text-2xl sm:text-3xl font-bold text-paper">Experience</h2>
+        <>
+            <Section id="experience" title="Experience">
+                <Accordion
+                    prefix="exp"
+                    items={experiences}
+                    render={(item, i, row) => (
+                        <Row
+                            key={i}
+                            {...row}
+                            heading={item.company}
+                            sub={`${item.position} · ${item.location}`}
+                            date={item.duration}
+                        >
+                            <Bullets items={item.description} />
+                        </Row>
+                    )}
+                />
+            </Section>
 
-                <TimelineList>
-                    {experiences.map((item, i) => (
-                        <ExperienceItem key={i} item={item} />
-                    ))}
-                </TimelineList>
-
-                <div id="research" className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-divider">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-paper">Research and Hackathons</h3>
-                    <p className="mt-3 max-w-2xl text-sm sm:text-base text-paper-soft font-light leading-relaxed text-pretty">
-                        Research and hackathon work outside the classroom, listed alongside my experience.
-                    </p>
-
-                    <TimelineList>
-                        {research.map((item, i) => (
-                            <ResearchItem key={i} item={item} />
-                        ))}
-                    </TimelineList>
-                </div>
-            </div>
-        </section>
+            <Section id="research" title="Research & Hackathons">
+                <Accordion
+                    prefix="res"
+                    items={research}
+                    render={(item, i, row) => (
+                        <Row key={i} {...row} heading={item.title} sub={item.meta} date={item.pill}>
+                            <p className="text-[0.97rem] text-paper-dim mb-4 text-pretty">{item.prose}</p>
+                            <div className="flex flex-wrap gap-6">
+                                {item.links.map((link, j) => (
+                                    <a
+                                        key={j}
+                                        href={link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-mono text-[0.82rem] text-accent border-b border-accent pb-0.5 hover:opacity-70 transition-opacity duration-150"
+                                    >
+                                        {link.label} →
+                                    </a>
+                                ))}
+                            </div>
+                        </Row>
+                    )}
+                />
+            </Section>
+        </>
     );
 }
